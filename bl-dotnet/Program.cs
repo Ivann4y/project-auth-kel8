@@ -4,10 +4,7 @@ using Microsoft.Extensions.Hosting;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ✅ Tambahkan Swagger & CORS sebelum build
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
-
+// Tambah CORS
 builder.Services.AddCors(options =>
 {
     options.AddDefaultPolicy(policy =>
@@ -16,18 +13,25 @@ builder.Services.AddCors(options =>
               .AllowAnyMethod());
 });
 
+// Tambah Controllers
 builder.Services.AddControllers();
+
+// Tambah Swagger (HARUS sebelum Build)
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-// ✅ Middleware pipeline
+// Swagger HARUS sebelum Run()
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
 
+// Aktifkan CORS
 app.UseCors();
+
 app.MapControllers();
 
 app.Run();

@@ -33,3 +33,4 @@ C:\Kuliah\ngoding\jarkom\project-auth\bl-dotnet\obj\Debug\net9.0\ref\bl-dotnet.d
 C:\Kuliah\ngoding\jarkom\project-auth\bl-dotnet\bin\Debug\net9.0\Swashbuckle.AspNetCore.Swagger.dll
 C:\Kuliah\ngoding\jarkom\project-auth\bl-dotnet\bin\Debug\net9.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 C:\Kuliah\ngoding\jarkom\project-auth\bl-dotnet\bin\Debug\net9.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+C:\Kuliah\ngoding\jarkom\project-auth\bl-dotnet\obj\Debug\net9.0\bl-dotnet.sourcelink.json
