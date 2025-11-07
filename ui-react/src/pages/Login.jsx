@@ -1,50 +1,33 @@
 import { useState } from "react";
-import { loginUser } from "../services/authServices";
-import { Link } from "react-router-dom";
+import LdapLoginForm from "./LdapLoginForm";
+import OauthLoginForm from "./OauthLoginForm";
+import "../App.css";
 
-function Login() {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [message, setMessage] = useState("");
-
-  const handleLogin = async (e) => {
-    e.preventDefault();
-    const result = await loginUser(username, password);
-    setMessage(result.message);
-  };
+export default function Login() {
+  const [activeTab, setActiveTab] = useState("ldap");
 
   return (
-    <div className="container">
-      <div className="card">
-        <h2>🔐 Login ke Sistem</h2>
-        <form onSubmit={handleLogin}>
-          <input
-            type="text"
-            placeholder="Username"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            required
-          />
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-          <button type="submit">Login</button>
-        </form>
+    <div className="login-container">
+      <div className="login-card">
+        <h2 className="title">SSO Login Demo</h2>
 
-        {message && <p className="message">{message}</p>}
+        <div className="tabs">
+          <button
+            className={activeTab === "ldap" ? "active" : ""}
+            onClick={() => setActiveTab("ldap")}
+          >
+            LDAP Login
+          </button>
+          <button
+            className={activeTab === "oauth" ? "active" : ""}
+            onClick={() => setActiveTab("oauth")}
+          >
+            OAuth Login
+          </button>
+        </div>
 
-        <Link to="/">
-          <p style={{ marginTop: "10px", color: "#636e72", fontSize: "14px" }}>
-            ⬅ Kembali ke Home
-          </p>
-        </Link>
+        {activeTab === "ldap" ? <LdapLoginForm /> : <OauthLoginForm />}
       </div>
     </div>
   );
 }
-
-export default Login;

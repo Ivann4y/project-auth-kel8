@@ -1,18 +1,18 @@
-const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+export async function loginUser(username, password, mode) {
+  const baseUrl = import.meta.env.VITE_API_BASE_URL;
+  const endpoint = mode === "ldap" ? "auth/login" : "auth/oauth";
 
-export async function loginUser(username, password) {
   try {
-    const response = await fetch(`${BASE_URL}/auth/login`, {
+    const response = await fetch(`${baseUrl}/${endpoint}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ username, password }),
     });
 
-    if (!response.ok) throw new Error("Login gagal");
-
     const data = await response.json();
-    return { success: true, message: "Login berhasil ✅", data };
+    if (!response.ok) return { success: false, message: data.message };
+    return { success: true, message: data.message, token: data.token };
   } catch (error) {
-    return { success: false, message: error.message };
+    return { success: false, message: "Network error" };
   }
 }
